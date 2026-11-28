@@ -240,7 +240,7 @@
 <p><a href="../index.html">回到首页</a> <br> <a
 href="index.html">回到上一级</a> <br></p>
 <h1 id="对象管理器文档">对象管理器文档</h1>
-<p>对象管理器的主要文件是src/data_type目录下的Variable.cpp和src/vm目录下的ObjectManager.cpp。</p>
+<p>对象管理器的主要文件是src/datatype目录下的Variable.cpp和src/vm目录下的ObjectManager.cpp。</p>
 <p>其中，ObjectManager.cpp基于Variable.cpp。</p>
 <h3 id="数据结构">数据结构</h3>
 <p><code>Variable</code>是一个非常简单的类，它有一个名为<code>data</code>的<code>DataType*</code>成员，所以对于任意左值，我们只需要得到这个左值的<code>Variable*</code>值，就可以对这个左值进行赋值（而不需要知道这个左值的具体信息）。</p>

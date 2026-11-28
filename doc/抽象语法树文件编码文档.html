@@ -207,7 +207,7 @@ href="index.html">回到上一级</a> <br></p>
 </ul>
 <p>我们来特别看看拥有AST数据的AST单元（以及AST数据的构成）：</p>
 <ul>
-<li>AstIdentifierName：标识符节点，AST数据由<strong>四字节的标识符长度</strong>和<strong>字节长度为标识符长度的标识符内容</strong>组成。</li>
+<li>AstIdentifier：标识符节点，AST数据由<strong>四字节的标识符长度</strong>和<strong>字节长度为标识符长度的标识符内容</strong>组成。</li>
 <li>AstNumber：数值节点，AST数据由<strong>一字节的数值类型</strong>和<strong>若干字节的数值</strong>组成。AstNumber根据数值类型（以<code>src/ast/LeafAst.cpp</code>的_NumberType为准）又分为以下几种节点：</li>
 <li><ul>
 <li>AstIntNumber：整数节点，数值由<strong>四字节的数值</strong>组成。</li>
