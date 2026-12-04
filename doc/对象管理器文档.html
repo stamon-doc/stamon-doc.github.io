@@ -243,11 +243,11 @@ href="index.html">回到上一级</a> <br></p>
 <p>对象管理器的主要文件是src/datatype目录下的Variable.cpp和src/vm目录下的ObjectManager.cpp。</p>
 <p>其中，ObjectManager.cpp基于Variable.cpp。</p>
 <h3 id="数据结构">数据结构</h3>
-<p><code>Variable</code>是一个非常简单的类，它有一个名为<code>data</code>的<code>DataType*</code>成员，所以对于任意左值，我们只需要得到这个左值的<code>Variable*</code>值，就可以对这个左值进行赋值（而不需要知道这个左值的具体信息）。</p>
-<p>比如，对于一个名为<code>var</code>的<code>Variable*</code>对象和一个名为<code>dat</code>的<code>DataType*</code>对象，想要把<code>var</code>（也就是左值）赋值为<code>dat</code>（也就是右值），只需要这么做：</p>
+<p><code>Variable</code>是一个非常简单的类，它有一个名为<code>data</code>的<code>DataType*</code>成员，所以对于任意左值，我们只需要得到这个左值的<code>Variable*</code>指针，就可以对这个左值进行赋值（而不需要知道这个左值的具体信息）。</p>
+<p>比如，对于一个名为<code>var</code>的<code>Variable</code>对象和一个名为<code>dat</code>的<code>DataType*</code>对象，想要把<code>var</code>（也就是左值）赋值为<code>dat</code>（也就是右值），只需要这么做：</p>
 <div class="sourceCode" id="cb1"><pre
 class="sourceCode c++"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>var<span class="op">-&gt;</span>data <span class="op">=</span> dat<span class="op">;</span></span></code></pre></div>
-<p><strong>换句话说，每个左值都对应着一个<code>Variable*</code>对象，而可以通过给这个对象的data成员赋值，从而达到给该左值赋值的目的</strong></p>
+<p><strong>换句话说，每个左值都对应着一个<code>Variable*</code>指针，而可以通过给这个对象指针的data成员赋值，从而达到给该左值赋值的目的。</strong></p>
 <h3 id="核心原理">核心原理</h3>
 <p><code>ObjectManager.cpp</code>编写了对象管理器的本体。对象管理器包含了GC机制以及作用域管理功能。虚拟机的对象应向对象管理器申请。</p>
 <p>GC所采用的算法是<strong>标记-清除法</strong>。我用一个栈来维护运行时所有的作用域。新建或退出一个作用域时只需要入栈或出栈即可。寻找某个变量也只需要从栈顶找到栈底就行。</p>

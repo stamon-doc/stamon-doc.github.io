@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>stamon-doc</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+</head>
+<body>
+<h1 style="font-family: Arial; color: #00BBFF; text-align:center;">
+<i>Stamon 文档站</i>
+</h1>
+<p><a href="../index.html">回到首页</a> <br> <a
+href="index.html">回到上一级</a> <br></p>
+<h1 id="工作日志">2026/12/02 工作日志</h1>
+<p>本次更新的内部版本为<code>2.4.81</code>。
+本次更新不会发行新版本。</p>
+<h3
+id="优化了astrunner的datatype值引用传递">优化了<code>AstRunner</code>的<code>DataType*</code>值引用传递</h3>
+<p>为了区分C++的值类别概念和Stamon的左右值在虚拟机层面的概念，接下来我们会把虚拟机层面的Stamon的左右值称为
+<strong><code>DataType*</code>左值</strong> 或
+<strong><code>DataType*</code>右值</strong>。</p>
+<p>特别地，当虚拟机在运行过程当中没有产生任何需要返回的值，但仍然被要求返回一个值时，虚拟机会返回一个
+<strong><code>DataType*</code>空值</strong>
+。在接下来的讨论中，若我们没有单独讨论<code>DataType*</code>空值，那就默认其情况与<code>DataType*</code>右值一致。</p>
+<p>从第一个Stamon发行版本至今，<code>AstRunner</code>的<code>DataType*</code>值引用传递设计经历了多次修改。</p>
+<p>这些修改主要围绕<code>DataType*</code>右值的设计展开，所以我们干脆以“返回一个计算时产生的过程值（即<code>DataType*</code>右值）”为例，来看看<code>AstRunner</code>对<code>DataType*</code>右值传递的设计是如何演变的。</p>
+<ul>
+<li>在<code>Stamon 2.2.8</code>中，返回一个<code>DataType*</code>右值<code>rst</code>是这么做的：</li>
+</ul>
+<div class="sourceCode" id="cb1"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> RetStatus<span class="op">(</span>RetStatusNor<span class="op">,</span> <span class="kw">new</span> Variable<span class="op">(</span>rst<span class="op">));</span></span></code></pre></div>
+<p>在最初的设计中，<code>DataType*</code>左值需要用一层<code>Variable*</code>封装，以达成引用的效果。程序读写一个左值时，会通过<code>Variable*</code>指针去读写<code>DataType*</code>指针本身。</p>
+<p>其实这个设计对<code>DataType*</code>左值而言没有什么大问题，问题出在<code>DataType*</code>右值。作为计算中临时产生的过程值，<code>DataType*</code>右值只有被读取的需求，并没有被写入的需要，所以理论上是可以不需要<code>Variable*</code>做封装的。</p>
+<p>但是这在设计上会出现一个问题：<code>DataType*</code>右值用<code>DataType*</code>存就可以了，<code>DataType*</code>左值却要套一层<code>Variable*</code>，此时两者的数据结构是不统一的。</p>
+<p>在当时，为了让<code>DataType*</code>右值和<code>DataType*</code>左值统一，我选择直接原地<code>new Variable</code>，通过强行套一层<code>Variable*</code>来实现数据结构的统一（尽管这层<code>Variable*</code>除此之外没有任何意义）。</p>
+<p>那么问题随之产生：为了统一数据结构而直接被堆分配出来的<code>Variable</code>对象在完成其使命之后并没有被销毁。这种做法综合来看会产生两个问题：一个是内存泄漏，另一个是<code>AstRunner</code>在运行时需要大量分配<code>Variable</code>对象，从而损耗性能。不难看出，为了实现数据结构的统一，我们付出的代价是巨大的。</p>
+<ul>
+<li>在内部版本<code>Stamon 2.4.43</code>的那次更新提交中（详见<code>20250402.md</code>），我开始着手解决这个问题。</li>
+</ul>
+<p>当时我正在着手修复一些主要的内存泄漏问题，所以我的想法是引入智能指针，用智能指针来托管为了统一<code>DataType*</code>左右值的数据结构而分配的<code>Variable</code>对象：</p>
+<div class="sourceCode" id="cb2"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">using</span> VariablePtr <span class="op">=</span> EasySmartPtr<span class="op">&lt;</span>Variable<span class="op">&gt;;</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">//为了简写，使用using关键字定义（效果类似typedef）</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> __LEFT_VARIABLE_PTR_DESTROY_FUNCTION__<span class="op">(</span>VariablePtr<span class="op">*</span> p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="co">//左值变量指针不需要被销毁</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> __RIGHT_VARIABLE_PTR_DESTROY_FUNCTION__<span class="op">(</span>VariablePtr<span class="op">*</span> p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">delete</span> p<span class="op">-&gt;</span>ptr<span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="co">//右值变量指针需要被销毁</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> __NULL_VARIABLE_PTR_DESTROY_FUNCTION__<span class="op">(</span>VariablePtr<span class="op">*</span> p<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span><span class="op">;</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>    <span class="co">//空变量指针不需要被销毁</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> LeftVariablePtr <span class="op">:</span> <span class="kw">public</span> VariablePtr <span class="op">{</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>    LeftVariablePtr<span class="op">(</span>Variable<span class="op">*</span> ptr<span class="op">)</span></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> VariablePtr<span class="op">(</span>ptr<span class="op">,</span> __LEFT_VARIABLE_PTR_DESTROY_FUNCTION__<span class="op">)</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="op">{}</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RightVariablePtr <span class="op">:</span> <span class="kw">public</span> VariablePtr <span class="op">{</span></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    RightVariablePtr<span class="op">(</span>datatype<span class="op">::</span>DataType<span class="op">*</span> ptr<span class="op">)</span></span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> VariablePtr<span class="op">(</span></span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>        <span class="kw">new</span> Variable<span class="op">(</span>ptr<span class="op">),</span> __RIGHT_VARIABLE_PTR_DESTROY_FUNCTION__</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    <span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> NullVariablePtr <span class="op">:</span> <span class="kw">public</span> VariablePtr <span class="op">{</span></span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    NullVariablePtr<span class="op">()</span></span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="op">:</span> VariablePtr<span class="op">(</span>NULL<span class="op">,</span> __NULL_VARIABLE_PTR_DESTROY_FUNCTION__<span class="op">)</span></span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>    <span class="op">{}</span></span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> RetStatus <span class="op">{</span>   <span class="co">//返回的状态（Return Status）</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>        <span class="co">//这个类用于运行时</span></span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> status<span class="op">;</span> <span class="co">//状态码</span></span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>        VariablePtr retval<span class="op">;</span> <span class="co">//返回值（Return-Value），无返回值时为NULL</span></span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        RetStatus<span class="op">()</span> <span class="op">:</span> retval<span class="op">(</span>NullVariablePtr<span class="op">())</span> <span class="op">{}</span></span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>        RetStatus<span class="op">(</span><span class="at">const</span> RetStatus<span class="op">&amp;</span> right<span class="op">)</span> <span class="op">:</span> retval<span class="op">(</span>right<span class="op">.</span>retval<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> right<span class="op">.</span>status<span class="op">;</span></span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>        RetStatus<span class="op">(</span><span class="dt">int</span> status_code<span class="op">,</span> VariablePtr retvalue<span class="op">)</span> </span>
+<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>        <span class="op">:</span> retval<span class="op">(</span>retvalue<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>            status <span class="op">=</span> status_code<span class="op">;</span></span>
+<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span></code></pre></div>
+<p>改成这样的设计之后，返回一个<code>DataType*</code>右值<code>rst</code>的实现就变成了：</p>
+<div class="sourceCode" id="cb3"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> RetStatus<span class="op">(</span>RetStatusNor<span class="op">,</span> RightVariablePtr<span class="op">(</span>rst<span class="op">));</span></span></code></pre></div>
+<p>从内存的角度上看，智能指针的确解决了内存泄漏问题。但是这套方案还是需要为了统一<code>DataType*</code>左右值而不断分配<code>Variable</code>对象，这严重拖垮了性能。</p>
+<ul>
+<li>在本次更新中，性能问题终于得以解决。在AI的辅助下，我直接从数据结构入手。</li>
+</ul>
+<p>既然统一数据结构需要大量分配<code>Variable</code>对象，那干脆就不要统一了，直接再套一层<code>DataType*</code>值引用结构，来托管<code>DataType*</code>左右值。</p>
+<p>于是我不再使用智能指针来托管<code>Variable</code>对象，而是用一个新的数据结构来托管<code>DataType*</code>左右值：</p>
+<div class="sourceCode" id="cb4"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> ValueRef <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>        Variable<span class="op">*</span> ref<span class="op">;</span>              <span class="co">//左值变量，非左值时该成员变量为NULL</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        datatype<span class="op">::</span>DataType<span class="op">*</span> value<span class="op">;</span>  <span class="co">//值，只有在空值时才为NULL    </span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">public</span><span class="op">:</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        ValueRef<span class="op">(</span>Variable<span class="op">*</span> var<span class="op">,</span> datatype<span class="op">::</span>DataType<span class="op">*</span> val<span class="op">)</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">:</span> ref<span class="op">(</span>var<span class="op">),</span> value<span class="op">(</span>val<span class="op">)</span> <span class="op">{}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>        datatype<span class="op">::</span>DataType<span class="op">*</span> getVal<span class="op">()</span> <span class="at">const</span> <span class="op">{</span></span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> value<span class="op">;</span></span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>        <span class="dt">void</span> setVal<span class="op">(</span>datatype<span class="op">::</span>DataType<span class="op">*</span> dt<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>            <span class="co">//只有左值能被真正写入，对右值进行setVal只能改变当前所存储的右值</span></span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>            value <span class="op">=</span> dt<span class="op">;</span></span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span><span class="op">(</span>ref<span class="op">!=</span>NULL<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a>                ref<span class="op">-&gt;</span>data <span class="op">=</span> dt<span class="op">;</span></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>            <span class="op">}</span></span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a><span class="op">};</span></span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a><span class="co">//封装这几个函数以方便创建值引用</span></span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>ValueRef LeftValue<span class="op">(</span>Variable<span class="op">*</span> var<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ValueRef<span class="op">(</span>var<span class="op">,</span> var<span class="op">-&gt;</span>data<span class="op">);</span></span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a>ValueRef RightValue<span class="op">(</span>datatype<span class="op">::</span>DataType<span class="op">*</span> dt<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ValueRef<span class="op">(</span>NULL<span class="op">,</span> dt<span class="op">);</span></span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-31"><a href="#cb4-31" aria-hidden="true" tabindex="-1"></a>ValueRef NullValue<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb4-32"><a href="#cb4-32" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> ValueRef<span class="op">(</span>NULL<span class="op">,</span> NULL<span class="op">);</span></span>
+<span id="cb4-33"><a href="#cb4-33" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>这种做法相当简单粗暴，但也的确解决了问题：<code>ValueRef</code>类设立了一个<code>DataType*</code>指针用来存储值（以解决左值、右值和空值的读取问题），又设立了一个<code>Variable*</code>指针用来存储<code>DataType*</code>左值的引用（以解决左值的写入问题）。</p>
+<p>在设计上，我们规定：在当前值引用为非左值时，<code>Variable*</code>指针为<code>NULL</code>；在当前值引用为空值时，<code>DataType*</code>指针为<code>NULL</code>。</p>
+<p>这样，我们就可以通过<code>Variable*</code>指针、<code>DataType*</code>指针各自是否为<code>NULL</code>来判断当前值引用的类别。</p>
+<p><code>ValueRef</code>正是利用了这种判断方法，提供了根据<code>DataType*</code>的值引用类别进行安全写入和安全读取的<code>setVal</code>、<code>getVal</code>方法。</p>
+<p>外部代码在创建值引用时，建议使用已经封装好的<code>LeftValue</code>、<code>RightValue</code>和<code>NullValue</code>方法以创建<code>DataType*</code>值引用。在读写<code>ValueRef</code>对象时也不应该直接访问其成员，而应该调用<code>setVal</code>、<code>getVal</code>方法。</p>
+<p>这样一来，返回一个<code>DataType*</code>右值<code>rst</code>的实现就变成了：</p>
+<div class="sourceCode" id="cb5"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="cf">return</span> RetStatus<span class="op">(</span>RetStatusNor<span class="op">,</span> RightValue<span class="op">(</span>rst<span class="op">));</span></span></code></pre></div>
+<p>原本用来托管堆内存的智能指针被替换成了栈上的值引用对象，且替换之后不再需要为了统一数据结构而分配<code>Variable</code>对象了。</p>
+<p>至此，内存泄漏问题和性能问题就都得以解决了。</p>
+<p>完成优化之后，我在AI的辅助下，进行了优化前后的简单性能测试（以进程CPU时间为准，交替测试优化前后的版本各三次，取最小值为测试结果），结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>测试内容</th>
+<th>优化前</th>
+<th>优化后</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>递归计算fib(30)</td>
+<td>9422ms</td>
+<td>4094ms</td>
+<td><strong>2.30x</strong></td>
+</tr>
+<tr>
+<td>数组密集的素数筛</td>
+<td>813ms</td>
+<td>359ms</td>
+<td><strong>2.26x</strong></td>
+</tr>
+<tr>
+<td>300万次空循环</td>
+<td>7328ms</td>
+<td>3297ms</td>
+<td><strong>2.22x</strong></td>
+</tr>
+</tbody>
+</table>
+<p>数据表明，<strong>通过优化对<code>DataType*</code>值引用的设计，Stamon的虚拟机性能显著提升。</strong></p>
+<h3
+id="整合了objectmanager的newvariable方法">整合了<code>ObjectManager</code>的<code>NewVariable</code>方法</h3>
+<p>我将<code>Variable* NewVariable(int id)</code>方法看成<code>Variable* NewVariable(int id, datatype::DataType* val)</code>的一个简便方法，从而进行了整合，以减少代码耦合。</p>
+<div class="sourceCode" id="cb6"><pre
+class="sourceCode c++"><code class="sourceCode cpp"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>Variable<span class="op">*</span> NewVariable<span class="op">(</span><span class="dt">int</span> id<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> NewVariable<span class="op">(</span>id<span class="op">,</span> <span class="op">&amp;</span>NullConst<span class="op">);</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>Variable<span class="op">*</span> NewVariable<span class="op">(</span><span class="dt">int</span> id<span class="op">,</span> datatype<span class="op">::</span>DataType<span class="op">*</span> val<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    Variable<span class="op">*</span> result <span class="op">=</span> <span class="kw">new</span> Variable<span class="op">(</span>val<span class="op">);</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    Scopes<span class="op">.</span>at<span class="op">(</span>Scopes<span class="op">.</span>size<span class="op">()-</span><span class="dv">1</span><span class="op">).</span>put<span class="op">(</span>id<span class="op">,</span> result<span class="op">);</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result<span class="op">;</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><br></p>
+<p><a href="20261202.gitlog.html">查看该文件的提交记录</a></p>
+</body>
+</html>

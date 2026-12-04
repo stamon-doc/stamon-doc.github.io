@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>stamon-doc</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+</head>
+<body>
+<h1 style="font-family: Arial; color: #00BBFF; text-align:center;">
+<i>Stamon 文档站</i>
+</h1>
+<p><a href="../index.html">回到首页</a> <br> <a
+href="index.html">回到上一级</a> <br></p>
+<h1 id="工作日志">2026/12/04工作日志</h1>
+<p>本次更新发行<code>2.4.82</code>版本。
+本次更新在AI的辅助下优化了虚拟机性能。</p>
+<h3 id="优化了当前运行位置的记录机制">优化了当前运行位置的记录机制</h3>
+<p>原先的<code>runAst</code>函数会在每一次被调用时都记录一边当前正在运行的文件名和代码对应行号，文件名作为字符串对象，每次赋值记录时需要进行赋值或构造，考虑到虚拟机在执行过程中会大量调用<code>runAst</code>，因此字符串拷贝的开销会被放大。</p>
+<p>为了减少开销，提升性能，我不再选择设立文件名和代码来记录当前运行位置，而是选择设立一个AST节点。现在，<code>runAst</code>每次被调用时只需要把当前执行的AST节点给记录下来。当程序需要获取具体的当前运行文件名和代码对应行号时，可以通过访问AST节点的信息获得。这样我们就能在不丢失运行信息的前提下，减少记录当前位置所需的开销了——每次只需要赋值一个AST节点指针就行。</p>
+<h3 id="优化了调用方法的准备工作">优化了调用方法的准备工作</h3>
+<p>原来的<code>runMethod</code>方法会复制方法节点的子节点列表，删除末尾的<code>AstBlock*</code>元素以达成只保留形参列表的效果。这种操作可能需要构造、重分配<code>ArrayList</code>，这会在需要大量调用函数的场景中带来较大的开销。</p>
+<p>为此，我用左值引用直接获取子节点列表，而不是构造一个全新的列表。并且不再删除末尾的<code>AstBlock*</code>元素，而是选择在计算实参、匹配形参和实参时，通过修改循环条件来避免循环遍历到子节点列表的最后一个元素。如此一来，<code>runMethod</code>就不需要为了获取形参列表而构造、分配新的列表了。这种优化减小了内存开销。</p>
+<h3
+id="移除了一些数据结构的虚函数设置">移除了一些数据结构的虚函数设置</h3>
+<p>考虑到<code>AstNode</code>和<code>DataType</code>的<code>getType</code>不需要是虚函数，所以我把它们改为了非虚函数。这两个类的<code>getType()</code>在程序运行过程中经常被调用，所以将其改为非虚函数可以避免调用虚函数所产生的额外开销。</p>
+<h3 id="与2.4.81的性能测试对比">与<code>2.4.81</code>的性能测试对比</h3>
+<p>在AI的辅助下，我进行了性能测试，并对测试结果进行了对比。</p>
+<p>测试环境为：</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU</td>
+<td><code>IntelCorei3-8145U@2.10GHz</code>，2核4线程</td>
+</tr>
+<tr>
+<td>操作系统</td>
+<td><code>Windows 10</code></td>
+</tr>
+<tr>
+<td>编译器</td>
+<td><code>MinGW-w64GCC15.1.0 (x86_64-posix-seh-rev0)</code></td>
+</tr>
+<tr>
+<td>相关编译参数</td>
+<td><code>-O2 -std=c++17 -static</code></td>
+</tr>
+</tbody>
+</table>
+<p>计时方式为：交替测试优化前后的版本。正式测试前先预热1轮、正式测试10轮，取<strong>最小值</strong>为测试结果。</p>
+<p>以下为测试出来的结果：</p>
+<table>
+<thead>
+<tr>
+<th>测试内容</th>
+<th>主要考察</th>
+<th>Stamon2.4.81</th>
+<th>Stamon2.4.82</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fib</code></td>
+<td>函数调用+表达式</td>
+<td>2875ms</td>
+<td>2313ms</td>
+<td><strong>1.243x</strong></td>
+</tr>
+<tr>
+<td><code>nsieve</code></td>
+<td>数组下标读写</td>
+<td>344ms</td>
+<td>266ms</td>
+<td><strong>1.293x</strong></td>
+</tr>
+<tr>
+<td><code>loop2</code></td>
+<td>纯解释器主循环</td>
+<td>2828ms</td>
+<td>2375ms</td>
+<td><strong>1.191x</strong></td>
+</tr>
+<tr>
+<td><code>calls</code></td>
+<td>函数调用开销</td>
+<td>3391ms</td>
+<td>2672ms</td>
+<td><strong>1.269x</strong></td>
+</tr>
+<tr>
+<td><code>method</code></td>
+<td>方法调用+成员访问</td>
+<td>4078ms</td>
+<td>3781ms</td>
+<td><strong>1.079x</strong></td>
+</tr>
+<tr>
+<td><code>gc</code></td>
+<td>分配+标记清除</td>
+<td>1266ms</td>
+<td>1109ms</td>
+<td><strong>1.142x</strong></td>
+</tr>
+</tbody>
+</table>
+<p>结果表明：<strong>优化之后，Stamon的虚拟机性能获得了一定的提升，在某些特定场景下甚至能提升约30%</strong></p>
+<p><br></p>
+<p><a href="20261204.gitlog.html">查看该文件的提交记录</a></p>
+</body>
+</html>
